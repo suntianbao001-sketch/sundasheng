@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>面试作战包 · 孙天保 · 供销/搬品平台产品经理</title>
+<style>
+  :root{
+    --ink:#1b2430;
+    --ink-2:#3d4a5c;
+    --muted:#6b7787;
+    --line:#e3e7ee;
+    --bg:#f6f7f9;
+    --card:#ffffff;
+    --navy:#16324f;
+    --navy-soft:#eaf0f6;
+    --amber:#b45309;
+    --amber-soft:#fdf3e3;
+    --green:#0f6b4f;
+    --green-soft:#e8f4ef;
+    --red:#a8321f;
+    --red-soft:#fbeeeb;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size:15px;
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:960px;margin:0 auto;padding:32px 22px 80px;}
+
+  /* header */
+  header.hero{
+    background:linear-gradient(135deg,#16324f 0%,#1f4a6d 60%,#2a5f7f 100%);
+    color:#fff;
+    border-radius:14px;
+    padding:30px 32px;
+    margin-bottom:26px;
+  }
+  header.hero .kicker{
+    font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+    color:#9dc3dd;margin-bottom:10px;
+  }
+  header.hero h1{
+    margin:0 0 8px;font-size:27px;line-height:1.35;font-weight:700;letter-spacing:.01em;
+  }
+  header.hero p{margin:0;color:#c9dcea;font-size:14px;}
+  header.hero .tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;}
+  header.hero .tags span{
+    font-size:12px;padding:4px 11px;border-radius:99px;
+    background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);
+  }
+
+  /* section */
+  section{margin-bottom:34px;}
+  h2{
+    font-size:19px;margin:0 0 14px;padding-bottom:9px;
+    border-bottom:2px solid var(--navy);
+    display:flex;align-items:baseline;gap:10px;
+  }
+  h2 .no{
+    font-size:12px;font-weight:700;color:#fff;background:var(--navy);
+    padding:2px 8px;border-radius:4px;letter-spacing:.05em;
+  }
+  h3{font-size:16px;margin:22px 0 10px;color:var(--navy);}
+  h4{font-size:14.5px;margin:16px 0 6px;color:var(--ink);}
+  p{margin:0 0 10px;}
+  ul,ol{margin:0 0 12px;padding-left:22px;}
+  li{margin-bottom:5px;}
+  li::marker{color:var(--navy);}
+  strong{color:var(--ink);font-weight:600;}
+  em{font-style:normal;background:linear-gradient(transparent 62%, #ffe08a 62%);padding:0 1px;}
+  .dim{color:var(--muted);font-size:13.5px;}
+
+  /* cards */
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:11px;
+    padding:18px 20px;margin-bottom:14px;
+  }
+  .card.flush{padding:0;overflow:hidden;}
+
+  .callout{
+    border-left:3px solid var(--amber);background:var(--amber-soft);
+    padding:13px 16px;border-radius:0 8px 8px 0;margin:12px 0;
+    font-size:14.2px;
+  }
+  .callout.navy{border-color:var(--navy);background:var(--navy-soft);}
+  .callout.green{border-color:var(--green);background:var(--green-soft);}
+  .callout.red{border-color:var(--red);background:var(--red-soft);}
+  .callout .lbl{font-weight:700;display:block;margin-bottom:3px;font-size:13px;letter-spacing:.03em;}
+
+  /* tables */
+  table{width:100%;border-collapse:collapse;font-size:13.8px;background:#fff;}
+  th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);}
+  th{background:#eef2f7;font-weight:600;color:var(--navy);font-size:13px;letter-spacing:.02em;}
+  tr:last-child td{border-bottom:none;}
+  td.req{width:24%;font-weight:600;}
+  td.ev{width:38%;}
+  td.talk{width:38%;color:var(--ink-2);}
+  .tbl-wrap{border:1px solid var(--line);border-radius:10px;overflow:hidden;}
+
+  .pill{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:99px;font-weight:600;white-space:nowrap;}
+  .pill.ok{background:var(--green-soft);color:var(--green);}
+  .pill.mid{background:var(--amber-soft);color:var(--amber);}
+  .pill.no{background:var(--red-soft);color:var(--red);}
+
+  /* script blocks */
+  .script{
+    background:#1b2430;color:#e6ebf2;border-radius:10px;padding:18px 20px;
+    font-size:14px;line-height:1.85;margin:12px 0;
+  }
+  .script .hint{color:#8fa6bf;font-size:12.5px;display:block;margin-bottom:8px;letter-spacing:.06em;}
+  .script .hl{color:#ffd479;font-weight:600;}
+  .script .q{color:#7fd1ae;}
+
+  /* star */
+  .star{border:1px solid var(--line);border-radius:11px;background:#fff;margin-bottom:16px;overflow:hidden;}
+  .star .head{
+    background:var(--navy);color:#fff;padding:11px 18px;font-size:14.5px;font-weight:600;
+    display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+  }
+  .star .head .why{font-weight:400;font-size:12.5px;color:#a9c8de;}
+  .star .body{padding:16px 18px 6px;}
+  .star .row{display:flex;gap:12px;margin-bottom:9px;font-size:14px;}
+  .star .row .k{
+    flex:0 0 62px;font-weight:700;color:var(--navy);font-size:12.5px;
+    letter-spacing:.08em;padding-top:2px;
+  }
+  .star .row .v{flex:1;}
+  .star .xfer{
+    margin:6px 18px 16px;background:var(--green-soft);border-left:3px solid var(--green);
+    padding:9px 14px;border-radius:0 6px 6px 0;font-size:13.3px;
+  }
+  .star .xfer b{color:var(--green);}
+
+  /* qa list */
+  .qa{border-bottom:1px dashed var(--line);padding:13px 0;}
+  .qa:last-child{border-bottom:none;}
+  .qa .q{font-weight:600;color:var(--navy);margin-bottom:5px;font-size:14.4px;}
+  .qa .a{font-size:13.9px;color:var(--ink-2);}
+  .qa .a b{color:var(--ink);}
+
+  /* flow */
+  .flow{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:12px 0;font-size:13px;}
+  .flow .n{background:var(--navy-soft);border:1px solid #cfdce8;color:var(--navy);padding:5px 11px;border-radius:6px;font-weight:600;}
+  .flow .ar{color:var(--muted);font-size:12px;}
+
+  /* checklist */
+  .chk{list-style:none;padding-left:0;}
+  .chk li{padding-left:26px;position:relative;margin-bottom:7px;}
+  .chk li::before{
+    content:"✓";position:absolute;left:0;top:0;color:var(--green);font-weight:700;
+  }
+
+  /* number cards */
+  .nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:12px 0;}
+  .nums div{
+    background:#fff;border:1px solid var(--line);border-radius:9px;padding:11px 13px;
+  }
+  .nums b{display:block;font-size:19px;color:var(--navy);line-height:1.3;}
+  .nums span{font-size:12.3px;color:var(--muted);}
+
+  footer{
+    margin-top:40px;padding-top:16px;border-top:1px solid var(--line);
+    font-size:12.5px;color:var(--muted);
+  }
+
+  @media (max-width:640px){
+    .wrap{padding:18px 14px 60px;}
+    header.hero{padding:22px 20px;}
+    header.hero h1{font-size:21px;}
+    td.req,td.ev,td.talk{width:auto;}
+    table{font-size:13px;}
+    .star .row{flex-direction:column;gap:2px;}
+    .star .row .k{flex:none;}
+  }
+  @media print{
+    body{background:#fff;font-size:12px;}
+    .wrap{max-width:none;padding:0;}
+    section{page-break-inside:avoid;}
+    .star,.card{page-break-inside:avoid;}
+    header.hero{background:#16324f !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="kicker">Interview Battle Pack · 2026.12.30 下午</div>
+  <h1>供销 / 搬品 / 撮合平台 · 产品经理<br>面试作战包</h1>
+  <p>候选人：孙天保 &nbsp;|&nbsp; 依据简历（10 年 · AI Agent / AIGC / 交易平台）与目标 JD 逐条对齐</p>
+  <div class="tags">
+    <span>订单·履约·结算 三条链路命中</span>
+    <span>商品库→套餐→算量→报价 同构资产</span>
+    <span>AI 深度应用 差异化</span>
+    <span>缺口：搬品采集 / 打单 / 询价撮合</span>
+  </div>
+</header>
+
+<!-- ============ 0 ============ -->
+<section>
+  <h2><span class="no">速览</span>今天只要记住这 5 句</h2>
+  <div class="card">
+    <ol>
+      <li><strong>岗位真实内核</strong>：不是"做电商功能"，而是<em>把非标的供给标准化，再把多方（供货商—平台—店家—消费者）的协同规则跑通</em>。搬品、商品中心、打单、履约、结算、撮合，全是这一件事的不同切面。</li>
+      <li><strong>你的最强对位</strong>：万大圣的<em>订单—支付—履约—售后—分账—保证金</em>全链路，直接命中"订单/打单 + 结算 + 合作规则"两条硬性链路。</li>
+      <li><strong>你的隐藏王牌</strong>：爱空间/BIM 的<em>商品库 → 套餐（BOM）→ 选材 → 算量 → 报价</em>，这就是「商品中心 + 报价规则」的同构原型，只是行业换了。这个故事讲透，商品中心那块就不虚。</li>
+      <li><strong>你的差异化</strong>：别人讲 AI 是概念，你能讲<em>验收标准 + 人工复核 + 采纳率</em>——AI 要有兜底和度量，这是做过 AIGC 落地的人才说得出的细节。</li>
+      <li><strong>你的诚实边界</strong>：多平台搬品、电子面单打单、询价撮合，直接说"没做过"，然后立刻给<em>结构同构 + 第一步动作 + 风险点</em>。装懂必挂，承认+方法论最稳。</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ 1 ============ -->
+<section>
+  <h2><span class="no">01</span>岗位解码：他们在做什么，会考什么</h2>
+
+  <p>把 JD 的三条职责翻译成人话，这个平台大概是这样的：</p>
+
+  <div class="flow">
+    <span class="n">外部平台（1688/淘宝/京东/产业带）</span><span class="ar">搬品·采集 →</span>
+    <span class="n">商品中心（标准化）</span><span class="ar">→</span>
+    <span class="n">商品池 / 寻源询价</span><span class="ar">→</span>
+    <span class="n">店家铺货</span><span class="ar">→</span>
+    <span class="n">订单 / 打单发货</span><span class="ar">→</span>
+    <span class="n">履约协同</span><span class="ar">→</span>
+    <span class="n">对账结算</span>
+  </div>
+
+  <p class="dim">关键词对上了：<strong>搬品 + 打单 + 商品池 + 撮合 + 供货商与店家</strong>——这是典型的「多平台分销/供销 SaaS 或产业带供应链平台」。同类形态可参照 1688 分销、京东供销、抖快小店的供应链服务商、以及各类铺货/搬家工具（如妙手、超级店长一类）。</p>
+
+  <h3>面试官心里的三层考察</h3>
+  <div class="tbl-wrap">
+  <table>
+    <tr><th style="width:20%">层级</th><th style="width:40%">他们真正想确认的</th><th style="width:40%">你要给的证据</th></tr>
+    <tr>
+      <td class="req">能不能干</td>
+      <td>商品 / 订单 / 库存 / 履约 / 结算，你有两条以上真实摸过，且知道脏活在哪</td>
+      <td>万大圣订单-资金状态机、4 类退款分支、分账规则模板、通道迁移；BIM 商品-套餐-算量-报价</td>
+    </tr>
+    <tr>
+      <td class="req">会不会设计规则</td>
+      <td>多方博弈下，准入、报价、履约考核、结算账期怎么定，出问题怎么兜</td>
+      <td>商家准入「主体-资质-业务线」模型、一次开通多业务线、电子签章通用化</td>
+    </tr>
+    <tr>
+      <td class="req">有没有增量</td>
+      <td>AI 到底能不能真落到这些"很土"的业务里，而不是做 Demo</td>
+      <td>司小图的验收标准 + 人工复核 + 采纳率；语音 Agent 13 类技能与打断/缺参处理</td>
+    </tr>
+  </table>
+  </div>
+
+  <div class="callout navy">
+    <span class="lbl">先给一句判断，能立刻拉齐对话层级</span>
+    "我看这个岗位的难点不在功能多少，而在<strong>两头非标</strong>：上游供给是非标的（图片、标题、类目、属性都不统一），下游店家的经营场景也是非标的。所以搬品、商品中心、标准化治理这三件事，本质是同一件事的三个环节——<strong>把非标收敛成可计算的标准件</strong>，后面订单、打单、履约、结算才有得谈。"
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section>
+  <h2><span class="no">02</span>逐条对位：JD 要求 × 你的证据 × 怎么讲</h2>
+  <div class="tbl-wrap">
+  <table>
+    <tr><th style="width:22%">JD 要求</th><th style="width:10%">覆盖</th><th style="width:34%">你的证据（简历里能落地的）</th><th style="width:34%">讲的时候怎么转</th></tr>
+
+    <tr>
+      <td class="req">外部平台搬品</td>
+      <td><span class="pill mid">间接</span></td>
+      <td class="ev">跨系统数据打通（BIM 打通商品库/套餐/选材）；第三方电子签章平台对接；量房 APP 兼容激光尺/全站仪/法如点云等多源设备</td>
+      <td class="talk">"搬品我没直接做过，但<strong>多源异构数据归一</strong>我做过：不同厂商设备、不同格式，最后都要进一个标准模型。搬品的骨架是一样的：源 → 标准件 → 目标渠道。"</td>
+    </tr>
+
+    <tr>
+      <td class="req">商品采集</td>
+      <td><span class="pill mid">间接</span></td>
+      <td class="ev">社区户型库 / 营销方案库的建设与沉淀；量房测绘数据采集（4h→2.8h，准确率 85%→98%）</td>
+      <td class="talk">"采集我看两个指标：<strong>采得到</strong>和<strong>采得准</strong>。量房那次把准确率从 85% 做到 98%，靠的不是设备更好，是把采集规则和校验前置——这个思路能直接搬到商品采集的字段校验上。"</td>
+    </tr>
+
+    <tr>
+      <td class="req">商品中心</td>
+      <td><span class="pill ok">强同构</span></td>
+      <td class="ev">爱空间 CRM/ERP 商品库、套餐、选材、算量、报价；BIM 三维方案自动算量报价（设计周期 8h→6.4h）</td>
+      <td class="talk"><strong>这是你最该重讲的一段</strong>。商品库（标准层）→ 套餐/BOM（组合层）→ 方案（实例层）三层模型 + 版本化 + 算量规则配置化 = 商品中心 + 报价引擎。行业换掉，骨架不动。</td>
+    </tr>
+
+    <tr>
+      <td class="req">订单 / 打单</td>
+      <td><span class="pill mid">半</span></td>
+      <td class="ev">万大圣 8 个模块（收银台、清结算、保证金、分账退款、微信支付）；订单完成分账、取消退款、售后退款、保证金退还 4 类分支</td>
+      <td class="talk">订单<b>资金侧</b>很实，<b>物流侧（面单/打单）</b>老实说没摸过。策略：先讲订单状态机与幂等，再讲打单风险点（面单余额、快递规则、回传时效），证明你懂"会出什么事"。</td>
+    </tr>
+
+    <tr>
+      <td class="req">履约协同</td>
+      <td><span class="pill ok">强</span></td>
+      <td class="ev">S2B2C 平台 1000+ 商家、100 万+ 用户、GMV 2 亿+，覆盖商家经营到消费者购买全链路；售后与退款分支设计</td>
+      <td class="talk">"履约协同的难点是<strong>责任划分</strong>：缺货、延迟、破损、退货，谁承担、怎么扣。我做售后退款时就是先把责任判定和资金路径定清楚，供货商履约考核是同一套逻辑。"</td>
+    </tr>
+
+    <tr>
+      <td class="req">标准化治理工具</td>
+      <td><span class="pill ok">强</span></td>
+      <td class="ev">跨系统统一商家准入规则；合同标准化 + 线上签署；AIGC 端定义结构/比例/材质/穿模/SKU 一致性验收要求 + "生成-筛选-人工复核"流程</td>
+      <td class="talk">治理我做过<strong>机制</strong>：规则 → 机审 → 抽检 → 复核 → 评分反馈。搬到商品治理就是：标题/图片/属性规范 → 自动巡检 → 违规分级 → 整改闭环。</td>
+    </tr>
+
+    <tr>
+      <td class="req">寻源 / 询价报价 / 商品池 / 撮合 / 合作规则</td>
+      <td><span class="pill mid">部分</span></td>
+      <td class="ev">套餐 + 选材 + 算量的<strong>多因子报价</strong>；分账比例与保证金规则；多业务线开通与准入规则</td>
+      <td class="talk">报价规则你是做过的（多因子定价），撮合闭环没做过。话术："撮合我理解=<strong>给谁 + 按什么排序 + 怎么保履约</strong>，我会先用规则排序+人工干预跑冷启动，不上一来就竞价。"</td>
+    </tr>
+
+    <tr>
+      <td class="req">独立完成调研/流程/原型/PRD 并推动上线</td>
+      <td><span class="pill ok">强</span></td>
+      <td class="ev">BIM 系统 0→1、喜云 APP 0→1、司小图 AIGC 0→1、Agent 集市 0→1；Axure/XMind/Visio/Jira</td>
+      <td class="talk">直接给"我怎么从 0 推一个系统"的四步：访谈定边界 → 画主流程与状态机 → 拆模块与验收 → 灰度上线看指标。</td>
+    </tr>
+
+    <tr>
+      <td class="req">硬性①：电商/B2B 0-1 经验</td>
+      <td><span class="pill ok">命中</span></td>
+      <td class="ev">S2B2C 电商 + 社区团购平台；B2B 企服交易平台；多个 0→1</td>
+      <td class="talk">强调是<strong>平台型</strong>而非单一店铺型：你要同时满足供给方、渠道方、消费者三方诉求。</td>
+    </tr>
+
+    <tr>
+      <td class="req">硬性②：商品/订单/库存/履约/结算 至少两条</td>
+      <td><span class="pill ok">超配</span></td>
+      <td class="ev">订单 ✓ 履约 ✓ 结算 ✓（分账、清结算、保证金、退款）；商品 ✓（商品库/套餐/算量）</td>
+      <td class="talk">明确报数："<strong>四条半</strong>：订单、履约、结算都自己做过，商品做过标准库和组合，库存是短板。"主动认短板比被追问出短板好。</td>
+    </tr>
+
+    <tr>
+      <td class="req">硬性③：AI 应用 + 深度用到产品工作</td>
+      <td><span class="pill ok">差异化</span></td>
+      <td class="ev">AIGC Agent（SD/ControlNet、结构约束、局部重绘）；语音 Agent 13 类技能、意图槽位、缺参追问、打断；4 种音色 Prompt；日常 Codex/Claude/Cursor</td>
+      <td class="talk">一定要分两层讲：<strong>①AI 做成产品能力</strong>（可被用户感知）<strong>②AI 进入我自己的工作流</strong>（调研/原型/PRD/取数/用例）。缺第二层会被认为是"做 AI 产品的"，不是"用 AI 做产品的"。</td>
+    </tr>
+
+    <tr>
+      <td class="req">加分①：京东货源/1688 铺货/产业带/分销撮合</td>
+      <td><span class="pill no">缺</span></td>
+      <td class="ev">无直接经验；有供给侧 1000+ 商家入驻与服务的经验</td>
+      <td class="talk">不硬蹭。用"供给侧运营"这条线搭桥："我服务过 1000+ 商家的入驻与经营，产业带工厂上行本质是<strong>把不懂电商的供给方教会开店</strong>，这部分我熟。"</td>
+    </tr>
+
+    <tr>
+      <td class="req">加分②：商家运营 / 平台规则 / 对账结算</td>
+      <td><span class="pill ok">命中</span></td>
+      <td class="ev">商家准入规则、电子签约、分账与清结算、保证金退还、资金托管通道迁移（易宝→宝付）</td>
+      <td class="talk">通道迁移这段别省——<strong>能迁资金通道说明你懂对账差异和资金安全</strong>，这是加分项里含金量最高的一句。</td>
+    </tr>
+  </table>
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section>
+  <h2><span class="no">03</span>自我介绍：两版，背熟</h2>
+
+  <h3>A · 主稿（约 100 秒，正式开场用）</h3>
+  <div class="script">
+    <span class="hint">开场即定位，三段证据，一句收口到岗位</span>
+    "面试官好，我是孙天保，10 年产品，主线是<span class="hl">多角色协同的交易平台，和把专业能力做成非专业用户能用的工具</span>。<br><br>
+    第一段在司空科技六年，负责 S2B2C 平台的数字门店和司小购，从商家准入、一次开通多条业务线、线上电子签约，到平台侧的运营规则，规模是 1000+ 商家、100 万+ 用户、GMV 2 亿+；同一时期还做了家装三维设计、量房工具和 AIGC 设计 Agent。<br><br>
+    第二段更贴这个岗位的交易侧：在万大圣负责订单、支付、清结算、分账退款、保证金共 8 个模块，把订单完成分账、取消退款、售后退款、保证金退还这几条分支跑通，还参与过资金托管通道从易宝迁到宝付。<br><br>
+    另外，我在爱空间做过<span class="hl">商品库、套餐、选材到算量报价</span>这条链路，本质就是商品主数据加组合商品加价格计算。<br><br>
+    AI 这块我不是做概念的：AIGC 和语音 Agent 我都定过验收标准和人工复核机制。<br><br>
+    我看这个岗位，核心是把<span class="hl">非标供给收敛成标准件</span>，再把供货商、平台、店家的协同规则跑通。前一半我在商品和工具侧做过，后一半我在交易和结算侧做过。多平台采集、电子面单打单、询价撮合这三块我没有直接做过，今天也想请教你们现在的实际做法。"
+  </div>
+
+  <h3>B · 电梯版（约 35 秒，如果对方说"简单介绍下"）</h3>
+  <div class="script">
+    "10 年产品，两条线：一是 S2B2C 和 B2B 交易平台，做过 1000+ 商家、GMV 2 亿的平台，订单、支付、履约、分账结算这条链路是我负责的；二是商品与工具，做过商品库、套餐、算量报价，也做过 0 到 1 的三维设计工具和 AIGC Agent。AI 我是真用在产品里的，不只是做 AI 产品。"
+  </div>
+
+  <div class="callout">
+    <span class="lbl">关键动作</span>
+    最后那句"三块我没做过，想请教你们现在的做法"<strong>不要删</strong>。它把你从"候选人"变成"已经在讨论问题的同行"，也顺手把面试官拉进他要讲业务的状态——他一开口，你就知道该往哪个方向答。
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section>
+  <h2><span class="no">04</span>四个核心案例（STAR，含可迁移点）</h2>
+  <p class="dim">只背这四个。每个 90 秒能讲完，追问能下钻三层。案例顺序按"与岗位贴合度"排。</p>
+
+  <div class="star">
+    <div class="head"><span>案例 1 · 万大圣交易支付与清结算</span><span class="why">最贴：订单 + 履约 + 结算 + 合作规则</span></div>
+    <div class="body">
+      <div class="row"><div class="k">背景</div><div class="v">面向企业的 AI 企服平台，提供工商财税、知产、法律、人力等服务。难点在于<strong>交易结构和家装、分销都不一样</strong>：一笔订单涉及平台、服务商、企业客户三方，钱不能直接给服务商，要先托管、后分账。</div></div>
+      <div class="row"><div class="k">难点</div><div class="v">真正的坑不在支付本身，在<strong>分支打架</strong>：订单已分账之后客户要退款怎么办？部分退款怎么拆回三方？保证金能不能抵扣？取消/售后/保证金退还三条路径同时触发，钱会不会算错。</div></div>
+      <div class="row"><div class="k">动作</div><div class="v">
+        ① 把<strong>资金状态机</strong>独立出来：待支付 → 已支付待托管 → 托管中 → 已分账 → 退款中 → 已退款，所有业务分支都只允许改状态、不允许各自算钱；<br>
+        ② <strong>分账规则做成模板</strong>：按比例 / 固定额 / 阶梯，规则和数据分离，新增业务线不用改代码；<br>
+        ③ <strong>退款顺序定死</strong>：优先从未分账资金扣，已分账的走反向分账，保证金单独账户、退还前置条件是无未结售后；<br>
+        ④ 通道迁移（易宝→宝付）用<strong>双跑对账</strong>，先跑差异再切量。
+      </div></div>
+      <div class="row"><div class="k">结果</div><div class="v">8 个模块落地，4 类退款分支全部闭环，通道迁移期间业务无中断。</div></div>
+    </div>
+    <div class="xfer"><b>可迁移点（一定要主动说）：</b>这套「状态机 + 规则模板 + 凭证 + 双跑对账」就是供销平台结算的底座。供货商结算多一层而已——售价与供货价的价差、平台佣金、账期、售后扣款，都挂在这套骨架上，不用重造。</div>
+  </div>
+
+  <div class="star">
+    <div class="head"><span>案例 2 · 商品库 → 套餐 → 算量 → 报价（爱空间 / BIM）</span><span class="why">最值钱：商品中心 + 报价引擎同构</span></div>
+    <div class="body">
+      <div class="row"><div class="k">背景</div><div class="v">家装报价以前靠人工，一个方案要算几百个 SKU，报价单经常前后不一致。要做的是让三维方案自动算量、自动报价。</div></div>
+      <div class="row"><div class="k">难点</div><div class="v">三层数据强耦合：一个商品改价，所有引用它的套餐、所有引用套餐的方案都会错。<strong>不解决版本问题，系统上线即失控。</strong></div></div>
+      <div class="row"><div class="k">动作</div><div class="v">
+        ① 拆三层模型：<strong>商品库（标准层，管属性/单位/价格）→ 套餐与选材（组合层 BOM）→ 方案（实例层）</strong>；<br>
+        ② 三层各自<strong>版本化 + 快照</strong>：改价只影响新方案，历史方案锁死，避免"昨天报的价今天变了"；<br>
+        ③ <strong>算量规则配置化</strong>：按面积、周长、数量、损耗率配置，不写死代码；<br>
+        ④ 报价单可追溯：每个金额能下钻到"哪个 SKU × 哪个算量规则 × 哪个价格版本"。
+      </div></div>
+      <div class="row"><div class="k">结果</div><div class="v">设计师在三维场景完成方案即可自动算量报价，设计周期从 8 小时降到 6.4 小时，报价口径统一。</div></div>
+    </div>
+    <div class="xfer"><b>可迁移点：</b>这就是商品中心的骨架——<b>标准商品（SPU/SKU）→ 供货商品/组合 → 渠道商品（店铺级）</b>，三层 + 版本 + 可追溯。询价报价的"报价单"、搬品的"成本价→售价换算"，全都落在这套模型上。讲透这个案例，商品中心那块就从"没做过"变成"做过同构的"。</div>
+  </div>
+
+  <div class="star">
+    <div class="head"><span>案例 3 · 数字门店 S2B2C 与商家准入</span><span class="why">贴：平台规则 + 供给方运营 + 多方协同</span></div>
+    <div class="body">
+      <div class="row"><div class="k">背景</div><div class="v">平台从单一业务扩展到 S2B2C 电商和社区团购两条业务线，商家要按业务线分别申请、分别交材料、分别签纸质合同邮寄。</div></div>
+      <div class="row"><div class="k">难点</div><div class="v">两条业务线资质要求不同、审核口径不同，运营靠人工判断；入驻周期长，商家流失在审批环节。</div></div>
+      <div class="row"><div class="k">动作</div><div class="v">
+        ① 抽象出<strong>「主体 — 资质 — 业务线」</strong>模型：主体认证一次，业务线可多次开通，资质按业务线要求挂载；<br>
+        ② 审核改<strong>机审规则 + 人工复核</strong>：规则命中直接过，命不中的进人工队列，审核口径写进规则而不是靠人记；<br>
+        ③ 电子签章做成<strong>通用能力</strong>：模板变量 + 签署位配置，新业务线加合同只需配模板，不用重开发。
+      </div></div>
+      <div class="row"><div class="k">结果</div><div class="v">商家一次申请可开通多条业务线，纸质合同邮寄被线上签署替代；平台承载 1000+ 商家、100 万+ 用户、GMV 2 亿+。</div></div>
+    </div>
+    <div class="xfer"><b>可迁移点：</b>这就是<b>供货商入驻与合作规则</b>的原型——资质分级、保证金、发货能力、结算方式，都是"主体 + 资质 + 业务线 + 规则"挂载。B2B 撮合平台最怕供货商质量参差，准入和分级机制是解法。</div>
+  </div>
+
+  <div class="star">
+    <div class="head"><span>案例 4 · 司小图 AIGC Agent（AI 落地方法论）</span><span class="why">贴：硬性要求③ + 标准化治理</span></div>
+    <div class="body">
+      <div class="row"><div class="k">背景</div><div class="v">家装设计师和门店顾问拿到户型图或现场照片，很难快速转成可沟通的空间方案，影响谈单效率。</div></div>
+      <div class="row"><div class="k">难点</div><div class="v">生成式的东西<strong>不可控</strong>：结构会崩、比例会歪、家具穿模、生成的 SKU 门店根本买不到。不解决"可用"问题，AI 就只是个玩具。</div></div>
+      <div class="row"><div class="k">动作</div><div class="v">
+        ① 流程设计：图片输入 → 需求理解 → 风格选择 → 效果生成 → 局部修改 → <strong>人工确认</strong>，把"人在环"写进主流程而不是事后补救；<br>
+        ② 技术路线组合：闭源 API + SD/ControlNet，用<strong>结构约束</strong>保住空间布局，局部重绘做修改；<br>
+        ③ <strong>定义验收标准</strong>：结构、比例、材质、穿模、SKU 一致性五项，每项有可判定的口径；<br>
+        ④ 建"生成—筛选—人工复核"质量流程，把<strong>抽样评分和采纳率</strong>作为迭代指标，而不是"看着还不错"。
+      </div></div>
+      <div class="row"><div class="k">结果</div><div class="v">形成可交付的生成流程，效果方案能衔接选材和门店谈单。</div></div>
+    </div>
+    <div class="xfer"><b>可迁移点：</b>搬品的 AI 用法和这个一模一样——AI 生成标题/属性/类目预测，<b>必须有验收口径 + 人工兜底 + 采纳率指标</b>。你能说出这三件套，就比只会说"接个大模型"的人高一档。</div>
+  </div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section>
+  <h2><span class="no">05</span>缺口应对：5 个可能会被直球问的问题</h2>
+
+  <div class="callout red">
+    <span class="lbl">通用答题公式（缺经验时就用这个，别即兴）</span>
+    <strong>承认边界（1 句）→ 讲结构同构（1 句）→ 给第一步动作（2 句，要具体到"我会先做什么"）→ 点出风险（1 句）</strong>。四步走完，对方感受到的是"这人靠谱"，而不是"这人不行"。
+  </div>
+
+  <div class="card">
+    <div class="qa">
+      <div class="q">Q1：你没做过外部平台搬品 / 铺货，怎么上手？</div>
+      <div class="a">
+        "搬品我没直接做过。我理解它的难不在采集，在三件事：<b>一是合规和稳定性</b>——平台协议、登录态、限流、图片版权，这块踩了就是硬伤；<b>二是异构归一</b>——源商品的类目、属性、规格要映射到目标平台的标准模型，这是脏活；<b>三是铺货后的治理</b>——重复铺货、违规词、价格失控。<br>
+        前两件我做过同构的：量房 APP 要兼容激光尺、全站仪、点云三种设备的数据格式，最后统一进一个标准模型，准确率从 85% 做到 98%。<br>
+        <b>如果让我接，第一步我不会先画界面</b>，我会自己挑 20 个 SKU，从源平台搬到一个目标店铺走完全流程，把每个失败点记下来——因为搬品的优先级几乎完全由失败率分布决定，拍脑袋排需求一定错。"
+      </div>
+    </div>
+
+    <div class="qa">
+      <div class="q">Q2：打单发货 / 电子面单，你懂吗？</div>
+      <div class="a">
+        "打单的<b>资金侧和售后侧</b>我做过，<b>物流侧（面单获取、打印、回传）没做过</b>，这是实话。<br>
+        但我做过订单状态机和幂等，知道订单一旦多处改状态就出脏数据。打单我判断有三个必踩的坑：<b>面单账号余额和额度</b>（没钱就打不出单，直接卡住发货）、<b>快递选择规则</b>（区域 + 重量 + 成本 + 时效，规则错了就是持续亏运费）、<b>物流单号回传时效</b>（超时未回传会被平台判虚假发货，罚款还降权）。<br>
+        我的第一步会是：把『订单状态机 + 单号回写幂等 + 超时预警』这三件做成地基，再谈批量打印和合单拆单的体验优化。<b>打单这种链路，先保证不出事，再谈好不好用。</b>"
+      </div>
+    </div>
+
+    <div class="qa">
+      <div class="q">Q3：寻源、询价报价、撮合规则，你设计过吗？</div>
+      <div class="a">
+        "完整的撮合闭环没做过，但<b>多因子报价规则我做过</b>——套餐 + 选材 + 算量的报价，本质就是同一件事：多个变量决定最终价。<br>
+        撮合我理解核心就三问：<b>给谁（匹配）、按什么排序（规则/权重）、怎么保证成交后能履约（约束）</b>。<br>
+        我不会一上来做竞价算法。第一步是<b>规则排序 + 人工干预</b>：按供货价、发货时效、履约评分、起订量、账期加权排序，同时留人工改派。跑两三个月拿到"什么组合真能成"的数据，再谈要不要上模型——<b>撮合的冷启动靠运营，不靠算法</b>。"
+      </div>
+    </div>
+
+    <div class="qa">
+      <div class="q">Q4：你最近在做 AI 电台、语音 Agent，跟这个岗位关系大吗？是不是方向跳得比较多？</div>
+      <div class="a">
+        "我理解看起来跳，但其实是一条线：<b>把多角色协同的复杂流程做成系统和规则</b>。<br>
+        家装是 工厂/品牌 — 门店 — 设计师 — 消费者；S2B2C 是 平台 — 商家 — 消费者；企服是 平台 — 服务商 — 企业客户；这个岗位是 供货商 — 平台 — 店家 — 消费者。<b>角色换了，问题结构是一样的：准入、报价、履约、结算，外加一套规则处理纠纷。</b><br>
+        AI 是我在这条主线上加的能力层，不是换赛道。而且 AI 这块的经验正好能用在你们最土的地方——商品标题属性生成、类目预测、违规检测、售后判责建议，这些用 AI 做收益很直接。"
+      </div>
+    </div>
+
+    <div class="qa">
+      <div class="q">Q5：库存这块你有短板，怎么办？</div>
+      <div class="a">
+        "对，库存是我最弱的一环，我做过的是"套餐算量"而不是"实时可售库存"。<br>
+        我理解供销场景的库存难点是<b>一份实物库存要卖给多个渠道</b>：自营店、分销店、多个电商平台同时卖，卖超了就是赔付和差评。所以要解决的是<b>可售库存 = 实物 − 已锁定 − 在途占用</b>的扣减模型，以及<b>多平台分配策略</b>（共享池还是配额，谁是优先级）。<br>
+        这块我会先跟你们的仓储和运营对一遍超卖是怎么发生的，从事故反推模型，而不是先去设计库存中心。"
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section>
+  <h2><span class="no">06</span>业务方案题弹药（大概率会让你现场设计一个）</h2>
+  <p>这类公司面试几乎必考"如果我让你做一个 XX，你怎么做"。下面四个是命中率最高的。<strong>每个都先给一句框架，再给要点</strong>——先说框架能立刻显得有结构。</p>
+
+  <h3>题 A · 设计一个「外部平台搬品 / 采集」工具</h3>
+  <div class="card">
+    <p><strong>开场框架：</strong>"搬品是一条流水线，五个环节：<em>采得到 → 洗得干净 → 判得过 → 发得出去 → 管得住</em>。难点不在功能，在每环的失败率。"</p>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th style="width:16%">环节</th><th style="width:52%">设计要点</th><th style="width:32%">风险 / 坑</th></tr>
+      <tr><td class="req">① 采集</td><td>三条路径：商家登录态下的浏览器插件（最稳，账号风险最小）、平台开放接口（需授权，字段最准）、第三方数据服务（覆盖广但不可控）。不要只押一条。</td><td>平台协议与反爬、登录态失效、图片版权、限流封号</td></tr>
+      <tr><td class="req">② 归一</td><td>源商品 → <strong>中间标准模型</strong>（类目 / 属性 / 规格 / 价格 / 库存 / 主图 / 详情）。类目映射用「映射表 + AI 语义匹配 + 人工兜底」三层；必填属性缺失优先 AI 从标题和主图抽取。</td><td>一类多映射、属性口径不一致、必填属性大量缺失</td></tr>
+      <tr><td class="req">③ 合规清洗</td><td>标题：去水印词 / 品牌词 / 违禁词 / 极限词；主图：去 logo、去水印、白底、尺寸规范；价格：成本 × 加价率 + 平台佣金反算，做成公式而不是手填。</td><td>违规上架被罚、图片侵权、价格倒挂亏本</td></tr>
+      <tr><td class="req">④ 发布</td><td>批量 + 限流 + 失败重试 + <strong>幂等</strong>（防同一商品重复铺货）；结果必须回写每条商品的成败原因，不能只报总数。</td><td>重复铺货、部分成功难追踪、平台限频</td></tr>
+      <tr><td class="req">⑤ 治理</td><td>重复检测（条码 / 标题指纹 / 图片指纹）、铺货后违规巡检、价格监控、动销分析（搬了不卖就是浪费）。</td><td>只搬不管，商品池变成垃圾场</td></tr>
+    </table>
+    </div>
+    <p style="margin-top:12px"><strong>指标：</strong>采集成功率 · 一次发布通过率 · 单商品人工干预耗时 · 上架 7 日动销率 · 违规下架率。</p>
+    <div class="callout green">收尾一句加分："这类工具的产品力差异，最后都落在<b>人工干预率</b>上——能自动过的比例越高越值钱。所以我会把干预率当北极星，而不是搬品数量。"</div>
+  </div>
+
+  <h3>题 B · 设计「商品中心」</h3>
+  <div class="card">
+    <p><strong>开场框架：</strong>"商品中心要解决的不是存商品，是<em>一份商品能被多个渠道用、且用得不走样</em>。"</p>
+    <ul>
+      <li><strong>三层模型</strong>：标准商品（SPU/SKU，平台主数据）→ 供货商品（供货商报价单元：供货价、起订量、库存、发货地、时效、账期）→ 渠道商品（店铺级：售价、标题、主图、类目）。<span class="dim">← 这就是你在 BIM 做过的三层 + 版本化，直接复用。</span></li>
+      <li><strong>基础字典</strong>：类目树（3–4 级）、品牌库、属性模板（关键属性 / 销售属性分开）、单位、条码、重量体积（直接影响运费计算）、税码。</li>
+      <li><strong>多平台映射</strong>：平台类目 ID ↔ 标准类目，平台属性 ID ↔ 标准属性，映射表要可维护、可版本化、可批量导入。</li>
+      <li><strong>治理</strong>：商品质量分（完整度）、类目错放识别、重复商品合并、变更影响面分析（改一个类目会影响多少渠道商品）。</li>
+      <li><strong>要提前想到的</strong>：同款不同规格怎么归并、非标品（无条码）怎么去重、一物多码怎么处理。</li>
+    </ul>
+  </div>
+
+  <h3>题 C · 设计「供货商与店家的寻源 / 询价报价 / 撮合」</h3>
+  <div class="card">
+    <p><strong>开场框架：</strong>"撮合平台三件事：<em>把供给说清楚、把需求问清楚、把成交管住</em>。"</p>
+    <ul>
+      <li><strong>供给标准化</strong>：供货商入驻分级（资质、保证金、发货能力、售后能力）；商品池字段必须包含<strong>供货价、起订量、可售库存、发货地、发货时效、退换货责任、结算方式</strong>——缺一项就撮合不了。</li>
+      <li><strong>需求侧</strong>：店家按类目 / 价格带 / 发货地 / 时效 / 是否支持代发筛选，一键加入选品池、一键铺货。</li>
+      <li><strong>询价（RFQ）</strong>：店家提需求 → 多供货商报价（报价单要有<strong>有效期</strong>、含税口径、运费承担方、阶梯量价）→ 比价 → 选定 → 转订单。</li>
+      <li><strong>撮合规则</strong>：加权排序（价格 / 时效 / 履约分 / 库存满足率 / 账期），配独供 vs 多供、区域分配、阶梯价。<strong>冷启动靠人工改派。</strong></li>
+      <li><strong>合作规则（最容易被追问）</strong>：代发 vs 采销、结算方式（预付 / 账期 / 担保交易）、缺货违约、质量赔付、售后责任与逆向物流。</li>
+      <li><strong>结算</strong>：售价 − 供货价 = 毛利，扣平台佣金；对账单做"明细 + 汇总"两层，差异类型要穷举（少发、退货、运费、赔付），有争议流程和时限。</li>
+    </ul>
+    <div class="callout">如果被追问"先做哪个"：<strong>先做单类目、单产业带的人工撮合</strong>，跑通"报价—成交—履约—结算"一次完整闭环，再产品化。理由：撮合的规则必须从真实成交里长出来，闭门设计一定错。</div>
+  </div>
+
+  <h3>题 D · 设计「订单 / 打单 / 履约协同」</h3>
+  <div class="card">
+    <p><strong>开场框架：</strong>"这条链路的本质是<em>把多个来源的订单，正确地分给能发货的人，并且证明他按时发了</em>。"</p>
+    <ul>
+      <li><strong>订单接入</strong>：多平台订单拉取（开放接口 / 奇门类网关），统一订单模型；重点是<strong>幂等与增量同步</strong>，别重复下单。</li>
+      <li><strong>合单 / 拆单</strong>：同一收件人同店可合；跨供货商、多仓、预售、含大件必须拆。<span class="dim">拆单规则直接决定运费成本和时效。</span></li>
+      <li><strong>打单</strong>：电子面单账号与余额管理 → 快递选择规则（区域 + 重量 + 成本 + 时效）→ 批量打印 → 拣货单 / 发货单 → 称重 → 单号回写。</li>
+      <li><strong>履约协同</strong>：供货商接单 / 发货时效考核，超时预警，缺货的替代方案与赔付，售后（退货地址、责任判定、逆向物流）。</li>
+      <li><strong>库存防超卖</strong>：可售 = 实物 − 锁定 − 在途占用；多平台分配（共享池 / 配额），明确优先级。</li>
+      <li><strong>指标</strong>：发货时效、揽收及时率、缺货率、虚假发货率、单均物流成本、客诉率。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section>
+  <h2><span class="no">07</span>链路细节追问：15 题速答锚点</h2>
+  <p class="dim">这类岗位的技术型面试官会拿细节试深度。不用背全文，记住<b>答哪个方向</b>就行。</p>
+  <div class="card">
+    <div class="qa"><div class="q">1. SPU 和 SKU 怎么划？</div><div class="a">按<b>能否独立售卖 / 独立库存 / 独立价格</b>划。能单独下单、单独有库存和价格的就是 SKU；共享同一套销售属性的集合是 SPU。</div></div>
+    <div class="qa"><div class="q">2. 一个商品要在 5 个平台卖，类目属性怎么维护？</div><div class="a">标准类目 + 平台映射表 + 属性映射规则 + 必填属性兜底（AI 抽取 + 人工补）。映射表要版本化，平台改类目时能批量重映。</div></div>
+    <div class="qa"><div class="q">3. 重复铺货怎么防？</div><div class="a">三道：条码精确匹配 → 标题指纹（分词 + 相似度）→ 图片指纹（感知哈希）。加"供货商 + 类目"维度唯一约束。</div></div>
+    <div class="qa"><div class="q">4. 一份库存卖给多个渠道，怎么防超卖？</div><div class="a">可售 = 实物 − 锁定 − 在途；下单即锁、支付即扣、超时释放。多平台要么共享池（简单但风险高）要么配额（稳但要调拨）。</div></div>
+    <div class="qa"><div class="q">5. 订单怎么合单拆单？</div><div class="a">同收件人 + 同店可合；跨供货商 / 多仓 / 预售 / 大件必须拆。规则要可配，因为运费和时效权衡因品类而异。</div></div>
+    <div class="qa"><div class="q">6. 打单最容易出什么事？</div><div class="a">面单余额不足打不出、快递规则选错亏运费、单号超时未回传被判虚假发货。三个都要有监控和告警。</div></div>
+    <div class="qa"><div class="q">7. 供货商履约差怎么管？</div><div class="a">三维评分：发货时效、缺货率、客诉率；挂钩流量分配、结算账期、保证金，形成闭环而不是只扣分。</div></div>
+    <div class="qa"><div class="q">8. 对账怎么做？</div><div class="a">两层：明细（逐单）+ 汇总（按供货商/周期）；差异类型穷举（少发、退货、运费、赔付、佣金），每类有处理人和时限。</div></div>
+    <div class="qa"><div class="q">9. 账期怎么定？</div><div class="a">看供给强弱。强势供货商要短账期甚至预付，弱势可 T+7/T+15。账期本质是平台给供给方的信用，要用保证金和履约分兜底。</div></div>
+    <div class="qa"><div class="q">10. 结算价和售价的关系怎么设计？</div><div class="a">供货价是供给方报价，售价是店家定价，平台赚价差或佣金。要允许"最低售价"约束防止恶性低价。</div></div>
+    <div class="qa"><div class="q">11. 商品治理工具你会先做哪个功能？</div><div class="a">先做<b>巡检 + 违规分级 + 整改闭环</b>，不做花哨的看板。因为治理的价值在"违规能被发现并改掉"。</div></div>
+    <div class="qa"><div class="q">12. 商品标准化最难的是什么？</div><div class="a">不是技术，是<b>非标品没有客观标准</b>。所以要先定"关键属性最小集"，只治理影响交易和履约的字段，别追求全字段标准化。</div></div>
+    <div class="qa"><div class="q">13. AI 在商品侧能落哪些点？</div><div class="a">图片识别生成标题/属性/卖点、类目预测、属性补全、重复商品识别、违规词与图片违规检测、标题 SEO 改写。全部要有<b>采纳率 + 人工复核</b>。</div></div>
+    <div class="qa"><div class="q">14. AI 在订单履约侧能落哪些点？</div><div class="a">面单信息 OCR 纠错、售后意图分类、自动判责建议、异常订单预警。原则：<b>AI 出建议，人做决定</b>，尤其涉及钱和责任。</div></div>
+    <div class="qa"><div class="q">15. 这个岗位第一年你认为是哪三件事？</div><div class="a">① 搬品与商品中心打通，把非标收敛成标准件；② 订单打单履约这条线做到"不出事"；③ 搭起供货商分级的撮合雏形，先人工跑通再产品化。</div></div>
+  </div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section>
+  <h2><span class="no">08</span>怎么证明"AI 深度应用到产品工作"</h2>
+  <p>这是硬性要求③，也是最容易被问成"你会不会只是用了 ChatGPT"。必须<b>分两层答</b>。</p>
+
+  <h3>第一层：AI 是产品能力（用户能感知）</h3>
+  <ul>
+    <li><strong>司小图</strong>：结构约束生成 + 局部重绘 + 五项验收标准 + 人工复核 + 采纳率指标。</li>
+    <li><strong>语音 Agent</strong>：唤醒 → 意图与槽位 → 技能调用 → 执行反馈，13 类技能，缺参追问、上下文指代、打断即停播，4 种音色 Prompt。</li>
+    <li>关键话术："我定过 AI 的<b>验收标准</b>——执行成功才反馈完成，这是做 AI 和做普通功能最大的区别。"</li>
+  </ul>
+
+  <h3>第二层：AI 是我的工作流（这个更要讲，讲的人少）</h3>
+  <div class="tbl-wrap">
+  <table>
+    <tr><th style="width:24%">产品环节</th><th style="width:46%">我怎么用</th><th style="width:30%">带来的变化</th></tr>
+    <tr><td class="req">业务调研</td><td>竞品功能批量抓取 + 用模型做结构化对比和差异聚类，人工只做判断不做整理</td><td>调研从"看十篇"变成"看一百条"</td></tr>
+    <tr><td class="req">流程梳理</td><td>把访谈记录丢给模型抽角色、动作、异常分支，我再校正成状态机</td><td>遗漏的异常分支明显减少</td></tr>
+    <tr><td class="req">原型</td><td>用 Claude / Cursor 直接生成可点的 HTML 原型做评审，不上 Axure 画静态图</td><td>评审时讨论的是真实交互，不是想象</td></tr>
+    <tr><td class="req">PRD 与用例</td><td>PRD 骨架、字段表、异常分支、测试用例由模型起草，我改业务口径和边界</td><td>把时间从"写文档"挪到"想规则"</td></tr>
+    <tr><td class="req">取数与验证</td><td>用模型写 SQL / 脚本做数据核对，比如分账金额与订单金额勾稽</td><td>自己就能验，不用排队等数据</td></tr>
+  </table>
+  </div>
+  <div class="callout">
+    <span class="lbl">如果被质疑"AI 生成的东西质量行吗"</span>
+    "我的原则是<b>AI 起草、人定口径</b>。规则、边界、钱和责任这类东西必须人来定；结构、整理、初稿这类交给 AI。所以我很少说"AI 帮我写完了"，而是说"AI 帮我把整理时间省下来，我用来把规则想清楚"。"
+  </div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section>
+  <h2><span class="no">09</span>三个软问题，别说错</h2>
+  <div class="card">
+    <div class="qa">
+      <div class="q">为什么离开现在的公司？</div>
+      <div class="a">"现在这段做的是 AI 企服和 To C 音频，AI 这块我很受益。但我还是想回到<b>有真实交易、有实物履约</b>的场景——AI 在这种场景里价值更硬，也更能检验产品做得对不对。这个岗位正好是交易 + 供给 + AI 三个都在。"</div>
+    </div>
+    <div class="qa">
+      <div class="q">为什么选我们？</div>
+      <div class="a">用"三句话"结构：<b>业务上</b>——搬品、商品中心、撮合这条线是我做过的东西的放大版；<b>能力上</b>——我的缺口（多平台接口、打单、产业带）正好是需要补的，我学得快；<b>差异上</b>——这块业务很土很脏，正好是 AI 最能出效果的地方，而我是既做过脏活又会用 AI 的那类人。</div>
+    </div>
+    <div class="qa">
+      <div class="q">你的短板是什么？（别说"我太追求完美"）</div>
+      <div class="a">真话版："<b>库存和物流执行侧</b>是我最弱的，这两块我更多是在系统外理解而不是亲手做过。<b>另一个是产业带的供给运营</b>，工厂那一侧的话术和经营习惯我不熟。"<br>补一句："我的办法是先去现场，跟仓储和运营一起跑两周，从事故清单反推要建什么，而不是先设计模型。"</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section>
+  <h2><span class="no">10</span>反问：问这 5 个，能加分也能探底</h2>
+  <div class="card">
+    <ol>
+      <li>"现在搬品这块，最大的瓶颈是在<b>采集侧</b>（平台限制、登录态、限流）还是在<b>数据标准化侧</b>（类目属性映射）？"<span class="dim">← 显得你懂难点分布</span></li>
+      <li>"订单和打单是自研，还是接了第三方 ERP / 网关？未来是想做成<b>对外可售的独立产品</b>，还是内部效率工具？"<span class="dim">← 探产品定位，直接影响做法</span></li>
+      <li>"撮合现在是人工在跑还是系统在跑？如果冷启动，会先选哪个产业带或品类？"<span class="dim">← 探他们的实际成熟度</span></li>
+      <li>"这个岗位进来第一年，您最希望解决的那<b>一件事</b>是什么？"<span class="dim">← 必问，能反推考核标准</span></li>
+      <li>"团队现在对 AI 的态度是"先试试"还是"必须落地"？有没有模型选型或数据合规的约束，比如是否要求私有化？"<span class="dim">← 你的差异化要落地，得先知道边界</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ 11 ============ -->
+<section>
+  <h2><span class="no">11</span>出门前 checklist & 数字卡</h2>
+
+  <h3>数字卡（被问到就报数，别含糊）</h3>
+  <div class="nums">
+    <div><b>10 年</b><span>产品经验</span></div>
+    <div><b>1000+</b><span>平台商家</span></div>
+    <div><b>100 万+</b><span>平台用户</span></div>
+    <div><b>2 亿+</b><span>GMV</span></div>
+    <div><b>8 个</b><span>交易支付模块</span></div>
+    <div><b>4 类</b><span>退款分支闭环</span></div>
+    <div><b>13 类</b><span>语音 Agent 技能</span></div>
+    <div><b>8h→6.4h</b><span>设计周期</span></div>
+    <div><b>4h→2.8h</b><span>单户型测绘</span></div>
+    <div><b>85%→98%</b><span>测绘准确率</span></div>
+    <div><b>+35%</b><span>工具好评率</span></div>
+    <div><b>10 万</b><span>APP 3 个月下载</span></div>
+  </div>
+
+  <h3>物料</h3>
+  <ul class="chk">
+    <li>纸质简历 2 份（面试官可能不止一个）</li>
+    <li>手机里存好：商品中心三层模型图、订单-资金状态机图（被要求"画一下"时直接用）</li>
+    <li>空白纸 + 笔（现场画链路，比说十句管用）</li>
+    <li>提前 20 分钟到，路上再过一遍"速览 5 句"和自我介绍主稿</li>
+  </ul>
+
+  <h3>心态</h3>
+  <div class="callout navy">
+    你的牌面其实比你自己感觉的好：<strong>JD 硬性三条你全中，加分项命中一半，唯一真空的是多平台搬品和打单的实操</strong>。这两块属于"接入型知识"，进入后两三周就能补齐，面试官也知道这一点。真正会被扣分的是——把没做过的说成做过的。所以全程保持一个姿态：<strong>强项讲细节，弱项讲方法，边界讲清楚。</strong>
+  </div>
+</section>
+
+<footer>
+  依据简历《孙天保-10年-AI产品经理》与目标 JD 整理 · 2026.12.30
+</footer>
+
+</div>
+</body>
+</html>
